@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   VIGIL | Security Console
+  </title>
+  <link href="bootstrap.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Local SVG icon library -->
+  <svg aria-hidden="true" class="svg-library" xmlns="http://www.w3.org/2000/svg">
+   <symbol id="icon-dashboard" viewbox="0 0 24 24">
+    <rect height="7" rx="2" width="7" x="3" y="3">
+    </rect>
+    <rect height="7" rx="2" width="7" x="14" y="3">
+    </rect>
+    <rect height="7" rx="2" width="7" x="3" y="14">
+    </rect>
+    <rect height="7" rx="2" width="7" x="14" y="14">
+    </rect>
+   </symbol>
+   <symbol id="icon-activity" viewbox="0 0 24 24">
+    <path d="M2 12h5l3-8 4 16 3-8h5">
+    </path>
+   </symbol>
+   <symbol id="icon-alert" viewbox="0 0 24 24">
+    <path d="M12 3 2 21h20L12 3Z M12 9v5m0 3h.01">
+    </path>
+   </symbol>
+   <symbol id="icon-shield" viewbox="0 0 24 24">
+    <path d="m12 3 9 4v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M12 8v5m0 3h.01">
+    </path>
+   </symbol>
+   <symbol id="icon-search" viewbox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5">
+    </circle>
+    <path d="m16 16 5 5">
+    </path>
+   </symbol>
+   <symbol id="icon-network" viewbox="0 0 24 24">
+    <rect height="6" rx="1" width="6" x="9" y="2">
+    </rect>
+    <rect height="6" rx="1" width="6" x="2" y="16">
+    </rect>
+    <rect height="6" rx="1" width="6" x="16" y="16">
+    </rect>
+    <path d="M12 8v4M5 16v-4h14v4">
+    </path>
+   </symbol>
+   <symbol id="icon-brain" viewbox="0 0 24 24">
+    <path d="M12 5a4 4 0 0 0-7-1 4 4 0 0 0-2 7 4 4 0 0 0 3 7 3 3 0 0 0 6 1z M12 5a4 4 0 0 1 7-1 4 4 0 0 1 2 7 4 4 0 0 1-3 7 3 3 0 0 1-6 1z M6 8c3 0 3 3 6 3M18 8c-3 0-3 3-6 3">
+    </path>
+   </symbol>
+   <symbol id="icon-refresh" viewbox="0 0 24 24">
+    <path d="M20 7v5h-5M4 17v-5h5 M5 9a7.5 7.5 0 0 1 12.5-3L20 12 M4 12l2.5 6A7.5 7.5 0 0 0 19 15">
+    </path>
+   </symbol>
+   <symbol id="icon-arrow" viewbox="0 0 24 24">
+    <path d="M5 12h14m-6-6 6 6-6 6">
+    </path>
+   </symbol>
+   <symbol id="icon-check" viewbox="0 0 24 24">
+    <path d="m5 12 4 4L19 6">
+    </path>
+   </symbol>
+   <symbol id="icon-menu" viewbox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16">
+    </path>
+   </symbol>
+  </svg>
+  <aside class="sidebar" id="sidebar">
+   <div class="brand">
+    <svg aria-hidden="true" class="brand-logo" viewbox="0 0 48 48">
+     <rect fill="#172d49" height="48" rx="13" width="48">
+     </rect>
+     <path d="M9 13H17L24 30L31 13H39L24 39Z" fill="#67e8f9">
+     </path>
+     <path d="M20 13H28L24 22Z" fill="#a78bfa">
+     </path>
+    </svg>
+    <span class="brand-name">
+     VIGIL
+    </span>
+   </div>
+   <div class="sidebar-divider">
+   </div>
+   <nav aria-label="Main navigation" class="navigation">
+    <span class="nav-caption">
+     WORKSPACE
+    </span>
+    <button class="nav-link active" data-page="dashboard" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#icon-dashboard">
+      </use>
+     </svg>
+     <span>
+      Dashboard
+     </span>
+    </button>
+    <button class="nav-link" data-page="events" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#icon-activity">
+      </use>
+     </svg>
+     <span>
+      Events
+     </span>
+    </button>
+    <button class="nav-link" data-page="alerts" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#icon-alert">
+      </use>
+     </svg>
+     <span>
+      Alerts
+     </span>
+     <span class="nav-count" id="nav-alert-count">
+     </span>
+    </button>
+    <span class="nav-caption second-caption">
+     ANALYSIS
+    </span>
+    <button class="nav-link" data-page="investigation" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#icon-search">
+      </use>
+     </svg>
+     <span>
+      Investigation
+     </span>
+    </button>
+    <button class="nav-link" data-page="explainable" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#icon-brain">
+      </use>
+     </svg>
+     <span>
+      Explainable AI
+     </span>
+    </button>
+   </nav>
+  </aside>
+  <button aria-label="Close menu" class="sidebar-overlay" hidden="" id="sidebar-overlay">
+  </button>
+  <main class="main-content">
+   <header class="topbar">
+    <div class="d-flex align-items-center gap-3">
+     <button aria-expanded="false" aria-label="Open menu" class="icon-button mobile-menu" id="menu-toggle">
+      <svg aria-hidden="true" class="icon">
+       <use href="#icon-menu">
+       </use>
+      </svg>
+     </button>
+     <div>
+      <p class="breadcrumb-label mb-1">
+       Workspace /
+       <span id="breadcrumb">
+        Dashboard
+       </span>
+      </p>
+      <h1 class="mb-0" id="page-title">
+       Security overview
+      </h1>
+     </div>
+    </div>
+    <div class="topbar-actions">
+     <span class="source-label" id="source-label">
+     </span>
+     <button aria-label="Refresh exported data" class="btn refresh-button" id="refresh-data">
+      <svg aria-hidden="true" class="icon">
+       <use href="#icon-refresh">
+       </use>
+      </svg>
+      <span>
+       Refresh
+      </span>
+     </button>
+    </div>
+   </header>
+   <div class="alert data-notice" hidden="" id="data-notice" role="status">
+    No exported data available. Run the Prolog analysis and refresh this page.
+   </div>
+   <section class="page" id="dashboard">
+    <div class="row g-3 mb-4">
+     <div class="col-6 col-xl-3">
+      <article class="stat-card stat-cyan h-100">
+       <div class="stat-top">
+        <span>
+         Total events
+        </span>
+        <div class="stat-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="#icon-activity">
+          </use>
+         </svg>
+        </div>
+       </div>
+       <h2 id="total-events">
+        --
+       </h2>
+       <button class="stat-action" data-go="events">
+        View events
+        <svg aria-hidden="true" class="icon">
+         <use href="#icon-arrow">
+         </use>
+        </svg>
+       </button>
+      </article>
+     </div>
+     <div class="col-6 col-xl-3">
+      <article class="stat-card stat-purple h-100">
+       <div class="stat-top">
+        <span>
+         Monitored IPs
+        </span>
+        <div class="stat-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="#icon-network">
+          </use>
+         </svg>
+        </div>
+       </div>
+       <h2 id="total-ips">
+        --
+       </h2>
+       <button class="stat-action" data-go="investigation">
+        Investigate
+        <svg aria-hidden="true" class="icon">
+         <use href="#icon-arrow">
+         </use>
+        </svg>
+       </button>
+      </article>
+     </div>
+     <div class="col-6 col-xl-3">
+      <article class="stat-card stat-orange h-100">
+       <div class="stat-top">
+        <span>
+         Detected alerts
+        </span>
+        <div class="stat-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="#icon-alert">
+          </use>
+         </svg>
+        </div>
+       </div>
+       <h2 id="total-alerts">
+        --
+       </h2>
+       <button class="stat-action" data-go="alerts">
+        View alerts
+        <svg aria-hidden="true" class="icon">
+         <use href="#icon-arrow">
+         </use>
+        </svg>
+       </button>
+      </article>
+     </div>
+     <div class="col-6 col-xl-3">
+      <article class="stat-card stat-red h-100">
+       <div class="stat-top">
+        <span>
+         Critical alerts
+        </span>
+        <div class="stat-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="#icon-shield">
+          </use>
+         </svg>
+        </div>
+       </div>
+       <h2 id="critical-alerts">
+        --
+       </h2>
+       <button class="stat-action" id="view-critical">
+        Review alerts
+        <svg aria-hidden="true" class="icon">
+         <use href="#icon-arrow">
+         </use>
+        </svg>
+       </button>
+      </article>
+     </div>
+    </div>
+    <div class="row g-4 mb-4">
+     <div class="col-12 col-xl-7">
+      <article class="panel h-100">
+       <div class="panel-header">
+        <h2>
+         Event activity
+        </h2>
+        <span class="soft-label" id="activity-range">
+         Hourly
+        </span>
+       </div>
+       <div class="chart-container" id="activity-view">
+       </div>
+      </article>
+     </div>
+     <div class="col-12 col-xl-5">
+      <article class="panel h-100">
+       <div class="panel-header">
+        <h2>
+         Alert distribution
+        </h2>
+       </div>
+       <div class="severity-container" id="severity-view">
+       </div>
+      </article>
+     </div>
+    </div>
+    <article class="panel mb-4">
+     <div class="panel-header">
+      <h2>
+       Priority alerts
+      </h2>
+      <button class="link-button" id="all-alerts">
+       View all alerts
+       <svg aria-hidden="true" class="icon">
+        <use href="#icon-arrow">
+        </use>
+       </svg>
+      </button>
+     </div>
+     <div class="table-responsive">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th scope="col">
+          Severity
+         </th>
+         <th scope="col">
+          Detection
+         </th>
+         <th scope="col">
+          IP address
+         </th>
+         <th scope="col">
+          Rule
+         </th>
+         <th scope="col">
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody id="priority-table">
+       </tbody>
+      </table>
+     </div>
+    </article>
+    <article class="panel mb-4">
+     <div class="panel-header">
+      <h2>
+       Analyzed addresses
+      </h2>
+      <span class="soft-label" id="ip-count-label">
+      </span>
+     </div>
+     <div class="table-responsive">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th scope="col">
+          IP address
+         </th>
+         <th scope="col">
+          Status
+         </th>
+         <th scope="col">
+          Alerts
+         </th>
+         <th scope="col">
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody id="ip-table">
+       </tbody>
+      </table>
+     </div>
+    </article>
+   </section>
+   <section class="page" hidden="" id="events">
+    <article class="panel">
+     <div class="panel-header flex-wrap">
+      <div>
+       <h2>
+        Security events
+       </h2>
+       <span class="muted" id="event-count">
+       </span>
+      </div>
+      <div class="search-box">
+       <svg aria-hidden="true" class="icon">
+        <use href="#icon-search">
+        </use>
+       </svg>
+       <input aria-label="Search events or IP" class="form-control" id="event-search" placeholder="Search events or IP..." type="search"/>
+      </div>
+     </div>
+     <div class="table-responsive">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th scope="col">
+          Time
+         </th>
+         <th scope="col">
+          IP address
+         </th>
+         <th scope="col">
+          Observation
+         </th>
+         <th scope="col">
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody id="events-table">
+       </tbody>
+      </table>
+     </div>
+    </article>
+   </section>
+   <section class="page" hidden="" id="alerts">
+    <article class="panel mb-4">
+     <div class="panel-header flex-wrap mb-0">
+      <div>
+       <h2>
+        Detected alerts
+       </h2>
+       <span class="muted" id="alert-count">
+       </span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+       <div class="search-box">
+        <svg aria-hidden="true" class="icon">
+         <use href="#icon-search">
+         </use>
+        </svg>
+        <input aria-label="Search alerts" class="form-control" id="alert-search" placeholder="Search alerts..." type="search"/>
+       </div>
+       <select aria-label="Filter by severity" class="form-select filter-select" id="severity-filter">
+        <option value="all">
+         All severities
+        </option>
+        <option value="critical">
+         Critical
+        </option>
+        <option value="high">
+         High
+        </option>
+        <option value="medium">
+         Medium
+        </option>
+        <option value="low">
+         Low
+        </option>
+       </select>
+      </div>
+     </div>
+    </article>
+    <div class="alert-grid" id="alerts-list">
+    </div>
+   </section>
+   <section class="page" hidden="" id="investigation">
+    <article class="panel mb-4">
+     <div class="panel-header flex-wrap mb-0">
+      <h2>
+       IP investigation
+      </h2>
+      <select aria-label="Select an IP" class="form-select filter-select" id="ip-select">
+       <option value="">
+        Select an IP address
+       </option>
+      </select>
+     </div>
+    </article>
+    <div id="investigation-result">
+    </div>
+   </section>
+   <section class="page" hidden="" id="explainable">
+    <article class="panel mb-4">
+     <div class="panel-header flex-wrap mb-0">
+      <h2>
+       Decision explanations
+      </h2>
+      <select aria-label="Select an alert" class="form-select filter-select" id="explanation-select">
+       <option value="all">
+        All detected alerts
+       </option>
+      </select>
+     </div>
+    </article>
+    <div class="explanation-grid" id="explanations-list">
+    </div>
+   </section>
+  </main>
+  <script src="data.js">
+  </script>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
